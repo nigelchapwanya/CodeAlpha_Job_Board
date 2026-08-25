@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Employer Dashboard · CodeAlpha JobBoard{% endblock %}
+{% block content %}
+<section class="dashboard-head"><div class="container"><span class="eyebrow">EMPLOYER DASHBOARD</span><h1>Manage your hiring</h1><p>Publish roles, monitor applicants, and keep your openings up to date.</p><a class="btn" href="{{ url_for('post_job') }}">+ Post a job</a></div></section>
+<section class="container section">
+  <div class="stat-grid"><div class="stat-card"><span>Total jobs</span><strong>{{ stats.jobs }}</strong></div><div class="stat-card"><span>Open roles</span><strong>{{ stats.open }}</strong></div><div class="stat-card"><span>Total applicants</span><strong>{{ stats.applications }}</strong></div></div>
+  <div class="section-heading"><h2>Your job postings</h2></div>
+  {% if jobs %}
+  <div class="table-wrap"><table><thead><tr><th>Job</th><th>Type</th><th>Status</th><th>Applications</th><th>Actions</th></tr></thead><tbody>
+  {% for job in jobs %}<tr><td><strong>{{ job['title'] }}</strong><small>{{ job['location'] }} · {{ job['created_at'][:10] }}</small></td><td>{{ job['job_type'] }}</td><td><span class="status {% if job['status']=='Open' %}status-open{% else %}status-closed{% endif %}">{{ job['status'] }}</span></td><td><a class="table-link" href="{{ url_for('applications', job_id=job['id']) }}">{{ job['application_count'] }} applicant{{ '' if job['application_count']==1 else 's' }}</a></td><td class="actions"><a class="btn btn-small btn-outline" href="{{ url_for('edit_job', job_id=job['id']) }}">Edit</a><form method="post" action="{{ url_for('delete_job', job_id=job['id']) }}" data-confirm="Delete this job and its applications?"><button class="btn btn-small btn-danger" type="submit">Delete</button></form></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><h3>You have no job postings</h3><p>Create your first opening to start receiving applications.</p><a class="btn" href="{{ url_for('post_job') }}">Post a job</a></div>{% endif %}
+</section>
+{% endblock %}

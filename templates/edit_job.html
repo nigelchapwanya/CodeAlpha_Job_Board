@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set page_title='Edit Job' %}{% block title %}Edit Job · CodeAlpha JobBoard{% endblock %}
+{% block content %}
+<section class="container section narrow">
+  <div class="form-card"><span class="eyebrow">EMPLOYER TOOLS</span><h1>Edit job posting</h1><p>Give candidates the information they need to understand the role.</p>
+  <form method="post" class="form">
+    <label>Job title <span class="required">*</span><input name="title" value="{{ job['title'] if job else '' }}" required maxlength="180" placeholder="e.g. Backend Python Developer"></label>
+    <label>Description <span class="required">*</span><textarea name="description" rows="8" required placeholder="Describe the role, team, and impact...">{{ job['description'] if job else '' }}</textarea></label>
+    <div class="two-col"><label>Location <span class="required">*</span><input name="location" value="{{ job['location'] if job else '' }}" required placeholder="e.g. Gurugram / Remote"></label>
+    <label>Job type <span class="required">*</span><select name="job_type" required>{% for type in ['Full-time','Part-time','Internship','Contract','Remote'] %}<option value="{{ type }}" {% if job and job['job_type']==type %}selected{% endif %}>{{ type }}</option>{% endfor %}</select></label></div>
+    <div class="two-col"><label>Salary / compensation<input name="salary" value="{{ job['salary'] if job else '' }}" placeholder="e.g. ₹6–10 LPA"></label>
+    <label>Status<select name="status"><option value="Open" {% if not job or job['status']=='Open' %}selected{% endif %}>Open</option><option value="Closed" {% if job and job['status']=='Closed' %}selected{% endif %}>Closed</option></select></label></div>
+    <label>Requirements<textarea name="requirements" rows="7" placeholder="Skills, experience, qualifications...">{{ job['requirements'] if job else '' }}</textarea></label>
+    <div class="form-actions"><a class="btn btn-outline" href="{{ url_for('employer_dashboard') }}">Cancel</a><button class="btn" type="submit">Save changes</button></div>
+  </form></div>
+</section>
+{% endblock %}

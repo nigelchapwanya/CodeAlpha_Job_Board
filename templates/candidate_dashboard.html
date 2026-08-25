@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Candidate Dashboard · CodeAlpha JobBoard{% endblock %}
+{% block content %}
+<section class="dashboard-head"><div class="container"><span class="eyebrow">CANDIDATE DASHBOARD</span><h1>Your applications</h1><p>Track every application from submission to decision.</p><a class="btn" href="{{ url_for('jobs') }}">Find more jobs</a></div></section>
+<section class="container section">
+  <div class="stat-grid">
+    <div class="stat-card"><span>Total applications</span><strong>{{ stats.total }}</strong></div>
+    <div class="stat-card"><span>Pending</span><strong>{{ stats.pending }}</strong></div>
+    <div class="stat-card"><span>Shortlisted</span><strong>{{ stats.shortlisted }}</strong></div>
+    <div class="stat-card"><span>Accepted</span><strong>{{ stats.accepted }}</strong></div>
+  </div>
+  <div class="section-heading"><h2>Application history</h2></div>
+  {% if applications %}
+  <div class="table-wrap"><table><thead><tr><th>Role</th><th>Employer</th><th>Type</th><th>Applied</th><th>Status</th></tr></thead><tbody>
+  {% for app in applications %}<tr><td><a class="table-link" href="{{ url_for('job_details', job_id=app['job_id']) }}">{{ app['title'] }}</a><small>{{ app['location'] }}</small></td><td>{{ app['employer_name'] }}</td><td>{{ app['job_type'] }}</td><td>{{ app['applied_at'][:10] }}</td><td><span class="status status-{{ app['status']|lower }}">{{ app['status'] }}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><h3>No applications yet</h3><p>Browse open roles and submit your first application.</p><a class="btn" href="{{ url_for('jobs') }}">Browse jobs</a></div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login · CodeAlpha JobBoard{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <div class="auth-header"><span class="eyebrow">WELCOME BACK</span><h1>Sign in</h1><p>Access your dashboard and continue where you left off.</p></div>
+    <form method="post" class="form">
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+      <button class="btn btn-block" type="submit">Sign in</button>
+    </form>
+    <p class="auth-foot">Don't have an account? <a href="{{ url_for('register') }}">Create one</a></p>
+  </div>
+</section>
+{% endblock %}

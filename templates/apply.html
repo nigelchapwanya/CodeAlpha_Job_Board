@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Apply · {{ job['title'] }}{% endblock %}
+{% block content %}
+<section class="container section narrow">
+  <a class="back-link" href="{{ url_for('job_details', job_id=job['id']) }}">← Back to job</a>
+  <div class="form-card">
+    <span class="eyebrow">APPLICATION</span><h1>Apply for {{ job['title'] }}</h1><p class="muted">{{ job['location'] }} · {{ job['job_type'] }}</p>
+    <form method="post" enctype="multipart/form-data" class="form">
+      <label>Resume <span class="required">*</span><input type="file" name="resume" accept=".pdf,.doc,.docx" required><small>PDF, DOC, or DOCX. Maximum 8 MB.</small></label>
+      <label>Cover letter<textarea name="cover_letter" rows="10" placeholder="Tell the employer why you're a strong fit..."></textarea></label>
+      <button class="btn btn-block" type="submit">Submit application</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

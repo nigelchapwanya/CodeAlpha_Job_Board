@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Find Jobs · CodeAlpha JobBoard{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">OPPORTUNITIES</span><h1>Find your next role</h1><p>Search open positions and filter by the way you want to work.</p></div></section>
+<section class="container section">
+  <form class="filter-bar" method="get">
+    <input name="q" value="{{ search }}" placeholder="Search title, keyword or location">
+    <select name="job_type">
+      <option value="">All job types</option>
+      {% for type in ['Full-time','Part-time','Internship','Contract','Remote'] %}
+        <option value="{{ type }}" {% if job_type == type %}selected{% endif %}>{{ type }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn" type="submit">Filter</button>
+    {% if search or job_type %}<a class="btn btn-outline" href="{{ url_for('jobs') }}">Clear</a>{% endif %}
+  </form>
+  <div class="results-head"><strong>{{ jobs|length }} open job{{ '' if jobs|length == 1 else 's' }}</strong></div>
+  {% if jobs %}
+  <div class="job-grid">
+    {% for job in jobs %}
+    <article class="job-card">
+      <div class="job-card-top"><div class="company-avatar">{{ job['employer_name'][:1]|upper }}</div><span class="badge badge-open">Open</span></div>
+      <h3><a href="{{ url_for('job_details', job_id=job['id']) }}">{{ job['title'] }}</a></h3>
+      <p class="muted">{{ job['employer_name'] }}</p>
+      <div class="job-meta"><span>⌖ {{ job['location'] }}</span><span>◷ {{ job['job_type'] }}</span></div>
+      {% if job['salary'] %}<p class="salary">{{ job['salary'] }}</p>{% endif %}
+      <p class="description-clamp">{{ job['description'] }}</p>
+      <a class="card-link" href="{{ url_for('job_details', job_id=job['id']) }}">View details →</a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><h3>No matching jobs</h3><p>Try a different keyword or job type.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

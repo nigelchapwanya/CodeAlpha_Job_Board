@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard · CodeAlpha JobBoard{% endblock %}
+{% block content %}
+<section class="dashboard-head"><div class="container"><span class="eyebrow">ADMINISTRATION</span><h1>Platform overview</h1><p>Monitor users, jobs, and applications across the platform.</p><div class="hero-actions"><a class="btn" href="{{ url_for('admin_users') }}">Manage users</a><a class="btn btn-outline" href="{{ url_for('jobs') }}">View job board</a></div></div></section>
+<section class="container section">
+  <div class="stat-grid stat-five">
+    <div class="stat-card"><span>Total users</span><strong>{{ stats.users }}</strong></div><div class="stat-card"><span>Candidates</span><strong>{{ stats.candidates }}</strong></div><div class="stat-card"><span>Employers</span><strong>{{ stats.employers }}</strong></div><div class="stat-card"><span>Jobs</span><strong>{{ stats.jobs }}</strong></div><div class="stat-card"><span>Applications</span><strong>{{ stats.applications }}</strong></div>
+  </div>
+  <div class="section-heading"><h2>Recent jobs</h2></div>
+  {% if recent_jobs %}<div class="table-wrap"><table><thead><tr><th>Job</th><th>Employer</th><th>Type</th><th>Status</th><th>Created</th></tr></thead><tbody>
+  {% for job in recent_jobs %}<tr><td><a class="table-link" href="{{ url_for('job_details', job_id=job['id']) }}">{{ job['title'] }}</a></td><td>{{ job['employer_name'] }}</td><td>{{ job['job_type'] }}</td><td><span class="status {% if job['status']=='Open' %}status-open{% else %}status-closed{% endif %}">{{ job['status'] }}</span></td><td>{{ job['created_at'][:10] }}</td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty-state"><h3>No jobs yet</h3><p>Recent job postings will appear here.</p></div>{% endif %}
+</section>
+{% endblock %}

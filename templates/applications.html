@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Applicants · {{ job['title'] }}{% endblock %}
+{% block content %}
+<section class="container section">
+  <a class="back-link" href="{{ url_for('employer_dashboard') }}">← Back to dashboard</a>
+  <div class="section-heading"><div><span class="eyebrow">APPLICANTS</span><h1>{{ job['title'] }}</h1><p class="muted">{{ job['location'] }} · {{ job['job_type'] }}</p></div></div>
+  {% if applications %}
+  <div class="applicant-list">
+  {% for app in applications %}
+    <article class="applicant-card">
+      <div class="applicant-top"><div><h3>{{ app['candidate_name'] }}</h3><p class="muted">{{ app['candidate_email'] }}</p></div><span class="status status-{{ app['status']|lower }}">{{ app['status'] }}</span></div>
+      <div class="applicant-grid">
+        <div><small>Applied</small><strong>{{ app['applied_at'][:10] }}</strong></div>
+        <div><small>Resume</small><a class="table-link" href="{{ url_for('uploaded_file', filename=app['resume']) }}">Download {{ app['resume'].split('_', 2)[-1] }}</a></div>
+      </div>
+      <div class="cover-letter"><small>Cover letter</small><p class="preline">{{ app['cover_letter'] or 'No cover letter provided.' }}</p></div>
+      <form class="status-form" method="post" action="{{ url_for('update_application_status', application_id=app['id']) }}">
+        <label>Update status<select name="status">{% for status in ['Pending','Reviewed','Shortlisted','Rejected','Accepted'] %}<option value="{{ status }}" {% if app['status']==status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select></label>
+        <button class="btn btn-small" type="submit">Update</button>
+      </form>
+    </article>
+  {% endfor %}
+  </div>
+  {% else %}<div class="empty-state"><h3>No applicants yet</h3><p>Applications will appear here when candidates apply.</p></div>{% endif %}
+</section>
+{% endblock %}

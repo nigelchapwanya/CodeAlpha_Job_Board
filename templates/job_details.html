@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ job['title'] }} · CodeAlpha JobBoard{% endblock %}
+{% block content %}
+<section class="container section job-detail-layout">
+  <article class="detail-main">
+    <a class="back-link" href="{{ url_for('jobs') }}">← Back to jobs</a>
+    <div class="detail-heading">
+      <div class="company-avatar large">{{ job['employer_name'][:1]|upper }}</div>
+      <div><span class="eyebrow">{{ job['job_type'] }}</span><h1>{{ job['title'] }}</h1><p class="muted">{{ job['employer_name'] }} · {{ job['location'] }}</p></div>
+    </div>
+    <div class="detail-block"><h2>About the role</h2><p class="preline">{{ job['description'] }}</p></div>
+    {% if job['requirements'] %}<div class="detail-block"><h2>Requirements</h2><p class="preline">{{ job['requirements'] }}</p></div>{% endif %}
+  </article>
+  <aside class="apply-card">
+    <span class="badge {% if job['status']=='Open' %}badge-open{% else %}badge-closed{% endif %}">{{ job['status'] }}</span>
+    {% if job['salary'] %}<div class="side-item"><small>Salary</small><strong>{{ job['salary'] }}</strong></div>{% endif %}
+    <div class="side-item"><small>Location</small><strong>{{ job['location'] }}</strong></div>
+    <div class="side-item"><small>Job type</small><strong>{{ job['job_type'] }}</strong></div>
+    <div class="side-item"><small>Posted</small><strong>{{ job['created_at'][:10] }}</strong></div>
+    {% if job['status'] == 'Open' %}
+      {% if current_user and current_user['role'] == 'candidate' %}
+        {% if already_applied %}<button class="btn btn-block" disabled>Application submitted</button>{% else %}<a class="btn btn-block" href="{{ url_for('apply', job_id=job['id']) }}">Apply now</a>{% endif %}
+      {% elif not current_user %}
+        <a class="btn btn-block" href="{{ url_for('login') }}">Log in to apply</a>
+      {% endif %}
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}

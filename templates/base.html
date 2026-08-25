@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CodeAlpha Job Board{% endblock %}</title>
+  <meta name="description" content="Professional job board platform built with Flask and SQLite.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">CA</span> JobBoard</a>
+    <nav class="nav-links">
+      <a href="{{ url_for('jobs') }}">Find Jobs</a>
+      {% if current_user %}
+        {% if current_user['role'] == 'candidate' %}
+          <a href="{{ url_for('candidate_dashboard') }}">My Applications</a>
+        {% elif current_user['role'] == 'employer' %}
+          <a href="{{ url_for('employer_dashboard') }}">Employer Dashboard</a>
+          <a href="{{ url_for('post_job') }}">Post a Job</a>
+        {% elif current_user['role'] == 'admin' %}
+          <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+          <a href="{{ url_for('admin_users') }}">Manage Users</a>
+        {% endif %}
+        <span class="nav-user">{{ current_user['name'] }}</span>
+        <a class="btn btn-small btn-outline" href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a class="btn btn-small" href="{{ url_for('register') }}">Get Started</a>
+      {% endif %}
+    </nav>
+    <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container flash-stack">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% if error_title %}
+    <section class="container empty-state page-error">
+      <h1>{{ error_title }}</h1>
+      <p>{{ error_message }}</p>
+      <a class="btn" href="{{ url_for('index') }}">Back Home</a>
+    </section>
+  {% else %}
+    {% block content %}{% endblock %}
+  {% endif %}
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><strong>CodeAlpha JobBoard</strong><p>Connecting capable people with meaningful opportunities.</p></div>
+    <div><p>Built with Flask · SQLite · HTML · CSS · JavaScript</p></div>
+  </div>
+</footer>
+<script>
+document.querySelector('.menu-toggle')?.addEventListener('click', () => {
+  document.querySelector('.nav-links').classList.toggle('open');
+});
+document.querySelectorAll('[data-confirm]').forEach(el => {
+  el.addEventListener('click', e => {
+    if (!confirm(el.dataset.confirm)) e.preventDefault();
+  });
+});
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

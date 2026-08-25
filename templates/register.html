@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Register · CodeAlpha JobBoard{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card wide">
+    <div class="auth-header"><span class="eyebrow">JOIN THE PLATFORM</span><h1>Create your account</h1><p>Choose how you want to use the job board.</p></div>
+    <form method="post" class="form">
+      <label>Full name<input name="name" required maxlength="120" autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required maxlength="160" autocomplete="email"></label>
+      <label>Password<input type="password" name="password" required minlength="6" autocomplete="new-password"><small>At least 6 characters.</small></label>
+      <fieldset><legend>Account type</legend>
+        <div class="role-grid">
+          <label class="role-option"><input type="radio" name="role" value="candidate" checked><span><strong>Candidate</strong><small>Find jobs and manage applications.</small></span></label>
+          <label class="role-option"><input type="radio" name="role" value="employer"><span><strong>Employer</strong><small>Post jobs and manage applicants.</small></span></label>
+        </div>
+      </fieldset>
+      <button class="btn btn-block" type="submit">Create account</button>
+    </form>
+    <p class="auth-foot">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}
